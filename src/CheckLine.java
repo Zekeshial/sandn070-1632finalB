@@ -11,7 +11,7 @@ public class CheckLine {
     private final ArrayList<String> results = new ArrayList<>();
 
 
-    private CheckLine(){};
+    private CheckLine(){}
 
     public CheckLine(String data) {
         this.line = data.trim();
@@ -81,7 +81,8 @@ public class CheckLine {
 
         StringBuilder cur = new StringBuilder(); //A value to manipulate and add each digit in the line of digits
 
-        //This goes through and adds any 2 digits together if the operator is ' ', if the operator isn't ' ' or our current size is the size of the all digits not it simply adds the current digit we are looking at to the string with the operator we are looking at to operators.
+        //This goes through and adds any 2 digits together if the operator is ' ', if the operator isn't ' ' or
+        // our current size is the size of the all digits not it simply adds the current digit we are looking at to the string with the operator we are looking at to operators.
         for (int i = 0; i < sizeOfOnlyDigits; i++) {
             cur.append(lineAsOnlyDigits.charAt(i));
             expressionAsString.append(lineAsOnlyDigits.charAt(i));
