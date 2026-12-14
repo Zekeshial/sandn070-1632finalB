@@ -62,7 +62,7 @@ public class CheckLine {
             return;
         }
         for (char c : choices) {
-            operatorPosition[positionToCheck] = c; //potential bug
+            operatorPosition[positionToCheck] = c;
             recursiveCheck(positionToCheck + 1);
         }
     }
@@ -74,11 +74,14 @@ public class CheckLine {
      * @return If true gives you the string if not returns null.
      */
     private String checkingIfValid() {
-        List<Long> nums = new ArrayList<>();
-        List<Character> operators = new ArrayList<>();
-        StringBuilder expressionAsString = new StringBuilder();
-        StringBuilder cur = new StringBuilder();
 
+        List<Long> nums = new ArrayList<>(); //array to store the digits as longs instead of strings
+        List<Character> operators = new ArrayList<>();// a list of the operators in use.
+        StringBuilder expressionAsString = new StringBuilder(); //A string to hold the combination of both the digits and operators.
+
+        StringBuilder cur = new StringBuilder(); //A value to manipulate and add each digit in the line of digits
+
+        //This goes through and adds any 2 digits together if the operator is ' ', if the operator isn't ' ' or our current size is the size of the all digits not it simply adds the current digit we are looking at to the string with the operator we are looking at to operators.
         for (int i = 0; i < sizeOfOnlyDigits; i++) {
             cur.append(lineAsOnlyDigits.charAt(i));
             expressionAsString.append(lineAsOnlyDigits.charAt(i));
@@ -99,10 +102,11 @@ public class CheckLine {
         }
         if (operators.isEmpty()) return null; // needing at least one operator checker
 
-        // Evaluate with precedence: handle * first, accumulating terms
+        // Doing operations in order of precedence
         long total = 0;
         long term = nums.get(0);
-        char sign = '+';
+        char sign = '+'; //This is created as positive because the first number will by default be positive because we are not doing unary operations, IE, 2-3*4 = +2-3*4.
+
         for (int i = 0; i < operators.size(); i++) {
             char op = operators.get(i);
             long next = nums.get(i + 1);

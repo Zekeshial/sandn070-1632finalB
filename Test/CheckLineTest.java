@@ -110,7 +110,7 @@ class CheckLineTest {
         assertEquals(expected, actual);
     }
 
-    //Testing if impossible results exist for strings greater than 3 digits
+    //Testing it will give a result that has only a negative operator in it.
     @org.junit.jupiter.api.Test
     void getResultsTest10() {
         CheckLine cl = new CheckLine("20022=");

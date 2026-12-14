@@ -6,8 +6,8 @@ import java.util.Scanner;
 public class Main {
 
     public static void main(String[] args) throws FileNotFoundException {
-        System.out.println("Type in the name of the data test you wish to test: ");
 
+        System.out.println("Type in the name of the data test you wish to test: ");
         Scanner scanner = new Scanner(System.in);
         String userInput = scanner.nextLine().trim();
 
@@ -16,6 +16,8 @@ public class Main {
         int problemNum = 0;
         int numOfLines = data.getLines().size() - 1;
         int lineNum = 1;
+
+
         out.append("Results\n");
         for (String s : data.getLines()) {
             if (s.isEmpty()) continue;
@@ -24,6 +26,7 @@ public class Main {
             ArrayList<String> result = cl.getResults();
 
 
+            //Adding results into a single string for an output
             out.append("Problem ").append(++problemNum).append("\n");
             if (result.isEmpty()) {
                 out.append("  IMPOSSIBLE\n");
@@ -32,6 +35,9 @@ public class Main {
                     out.append("  ").append(r).append("\n");
                 }
             }
+
+
+            //Timer for telling the progress of the code
             if (lineNum % 10 == 0 && lineNum < 200) {
                 System.out.println("Lines: " + lineNum + "/" + numOfLines + " completed.");
             } else if (lineNum % 50 == 0){
