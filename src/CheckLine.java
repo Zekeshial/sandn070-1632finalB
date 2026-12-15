@@ -7,7 +7,7 @@ public class CheckLine {
     private final char[] choices = {' ', '+', '-', '*'};
     private String lineAsOnlyDigits;
     private int sizeOfOnlyDigits;
-    private char[] operatorPosition;     // ops[i]: operator between digit i and i+1, or ' ' for none
+    private char[] allOperators;     // The operators that exist in between each digit
     private final ArrayList<String> results = new ArrayList<>();
 
 
@@ -17,7 +17,7 @@ public class CheckLine {
         this.line = data.trim();
         this.lineAsOnlyDigits = line.substring(0, line.indexOf('='));
         this.sizeOfOnlyDigits = lineAsOnlyDigits.length();
-        this.operatorPosition = new char[Math.max(0, sizeOfOnlyDigits - 1)];
+        this.allOperators = new char[Math.max(0, sizeOfOnlyDigits - 1)];
 
     }
 
@@ -62,7 +62,7 @@ public class CheckLine {
             return;
         }
         for (char c : choices) {
-            operatorPosition[positionToCheck] = c;
+            allOperators[positionToCheck] = c;
             recursiveCheck(positionToCheck + 1);
         }
     }
@@ -76,7 +76,7 @@ public class CheckLine {
     private String checkingIfValid() {
 
         List<Long> nums = new ArrayList<>(); //array to store the digits as longs instead of strings
-        List<Character> operators = new ArrayList<>();// a list of the operators in use.
+        List<Character> usableOperators = new ArrayList<>();// a list for the actual operators we are using.
         StringBuilder expressionAsString = new StringBuilder(); //A string to hold the combination of both the digits and operators.
 
         StringBuilder cur = new StringBuilder(); //A value to manipulate and add each digit in the line of digits
@@ -86,7 +86,7 @@ public class CheckLine {
         for (int i = 0; i < sizeOfOnlyDigits; i++) {
             cur.append(lineAsOnlyDigits.charAt(i));
             expressionAsString.append(lineAsOnlyDigits.charAt(i));
-            if (i == sizeOfOnlyDigits - 1 || operatorPosition[i] != ' ') {
+            if (i == sizeOfOnlyDigits - 1 || this.allOperators[i] != ' ') {
                 String s = cur.toString();
                 if (s.length() > 1 && s.charAt(0) == '0') {
                     return null; // leading zero checker
@@ -94,22 +94,22 @@ public class CheckLine {
                     nums.add(Long.parseLong(s));
                     cur.setLength(0);
                     if (i < sizeOfOnlyDigits - 1) {
-                        operators.add(operatorPosition[i]);
-                        expressionAsString.append(operatorPosition[i]);
+                        usableOperators.add(this.allOperators[i]);
+                        expressionAsString.append(this.allOperators[i]);
                     }
                 }
 
             }
         }
-        if (operators.isEmpty()) return null; // needing at least one operator checker
+        if (usableOperators.isEmpty()) return null; // needing at least one operator checker
 
         // Doing operations in order of precedence
         long total = 0;
         long term = nums.get(0);
         char sign = '+'; //This is created as positive because the first number will by default be positive because we are not doing unary operations, IE, 2-3*4 = +2-3*4.
 
-        for (int i = 0; i < operators.size(); i++) {
-            char op = operators.get(i);
+        for (int i = 0; i < usableOperators.size(); i++) {
+            char op = usableOperators.get(i);
             long next = nums.get(i + 1);
             if (op == '*') {
                 term *= next;
